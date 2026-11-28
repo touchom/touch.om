@@ -1,7 +1,14 @@
-// The public address of the site. Change it in the .env.local file (and on Vercel).
-// Example: NEXT_PUBLIC_SITE_URL=https://lahqa.om
+// The public address of the site.
+// Order: NEXT_PUBLIC_SITE_URL (set it to https://lahqa.om later) →
+//        the Vercel address (filled in automatically by Vercel) → localhost.
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : null;
+
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || vercelUrl || "http://localhost:3000"
+).replace(/\/$/, "");
 
 /** "https://lahqa.om/ahmed" */
 export function cardUrl(slug: string): string {
